@@ -10,4 +10,28 @@ Ahora vamos a oprimir la opcion de componente que aparece abajo en el boton **Ad
  Deespues de esto vamos  asociar la capara principal sobre este player, arrastrando esta ultima sobre el objeto en el menu de **Hierarchy**
 
 
+## Introducimos el codigo de animación del player
+
+Iniciaremos a un nivel muy basico la programación del movimiento, para ellos creamos un nuevo script. Del menu de **Assets** creamos un nuevo script y de alli nos vamos a **C# script**, lo asociamos a nuestro player e inrtoducmos el siguiente codigo:
+
+<pre>
+<code>
+public class AnimacionBasica : MonoBehaviour {
+    public float giro = 1.0f;
+	// Use this for initialization
+	void Start () {
+	
+	}
+	
+	// Update is called once per frame
+	void Update () {
+        transform.Rotate(0, giro, 0);
+
+	}
+</code>
+</pre>
+
+
+
+
 
