@@ -1,1 +1,24 @@
 # Manejo de eventos de mouse
+Objetivo: Hacer que con ayuda del mouse (dedo, en el caso de Android), gire el *player*  para que pueda *ver* alrededor de él.
+
+##Introducción
+
+Recordemos que en la clase anterior agregamos un objeto que será el actor principal. Consesta las siguiente preguntas para ver si quedaron claros los conceptos anteriores, ya que es de suma importancia 
+1. Que tipo de objeto es usado para crear un FPS
+a. Un objeto 3D de tipo Cubo
+b. Un objeto  3D de tipo Player
+c. Un objeto de tipo 3D de tipo cilindro
+d. Un objeto de tipo 3d de tipo capsula
+
+2. La siguiente propiedad se eliminó del objeto anterior porque necesita programarse como una característica físico
+a. Capsule Collider
+b. Camera
+c. View
+d. Object
+
+3. Para crear el carácter del ejercicio anterior que opciones de menu se seleccionaron?
+R__________________________________________________________________________________________
+
+4. Para poner la camara como vista por el FPS que tuvimos que hacer?
+R_____________________________________________________________________________________________
+
