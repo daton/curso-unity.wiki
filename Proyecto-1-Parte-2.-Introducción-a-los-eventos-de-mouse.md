@@ -69,3 +69,7 @@ A continuación vamos a ir al método Update y en él vamos a especificar una co
 </code></pre>
 
 Es sumamente importante que respetes mayúsculas de minúsculas, esto es orientación a objetos con el lenguaje  *C#* y  las mayúsculas y minúsculas se consideran distintas.
+
+## Movimiento vertical con límites
+
+Establecer el movimiento vertical del *mouse* es más complicado, ya que debemos limitar los ángulos  superior e inferior de nuestro player, es decir no puede ver a 360 grados como si fuera insecto. 
