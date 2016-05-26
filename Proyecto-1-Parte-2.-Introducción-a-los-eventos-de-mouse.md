@@ -29,9 +29,24 @@ R_______________________________________________________________________________
 
 Vas a abrir la clase asociada a nuestro *player* y en ella vamos a declarar el siguiente atributo de tipo público
 <pre><code>
-public enum EjesDeRotacion {
-MouseXAndY = 0,
-MouseX = 1,
-MouseY = 2
-}
+ public enum RotacionDeEjes
+    {
+        //Aqui más adelante vamos a seleccionar los demás ejes separados por comas
+        MouseX=1,
+       
+
+    }
 </code></pre>
+
+Después de vamos a definir un atributo público del tipo *enum* anterior, esa variable se invoca con el nombre del enum, seguida de un punto y la variable, el objetivo de hacer esto es doble:
+* Que aparezca la variable en unity
+* Que además aparezca su nombre y no el valor asignado.
+
+El código queda como sigue
+
+<pre><code>
+   //Del enum anterior vamos a seleccionar que aparezca por defecto una seleccionada en unity
+    public RotacionDeEjes rotacionEjes = RotacionDeEjes.MouseX;
+</pre></code>
+
+
