@@ -51,4 +51,9 @@ El código queda como sigue
   public RotacionDeEjes rotacionEjes = RotacionDeEjes.MouseX;
 </pre></code>
 
+Como tercer paso, vamos a agregar otro atributo público que es la sensitividad horizontal, más adelante agregaremos uno que será la sensitividad vertical, ambos son la velocidad que tendrá tannto en *x* como en *y*
 
+<pre><code>
+ //Agregamos la sensitividad horizontal
+    public float sensitividadHorizontal = 6.0f;
+</code></pre>
