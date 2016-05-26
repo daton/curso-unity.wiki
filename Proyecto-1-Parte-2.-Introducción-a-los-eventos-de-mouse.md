@@ -48,7 +48,7 @@ El código queda como sigue
 /*Del enum anterior vamos a seleccionar que aparezca
     por defecto una seleccionada en unity
     */
-  public RotacionDeEjes rotacionEjes = RotacionDeEjes.MouseX;
+  public RotacionDeEjes ejes = RotacionDeEjes.MouseX;
 </pre></code>
 
 Como tercer paso, vamos a agregar otro atributo público que es la sensitividad horizontal, más adelante agregaremos uno que será la sensitividad vertical, ambos son la velocidad que tendrá tannto en *x* como en *y*
@@ -57,3 +57,15 @@ Como tercer paso, vamos a agregar otro atributo público que es la sensitividad 
  //Agregamos la sensitividad horizontal
     public float sensitividadHorizontal = 6.0f;
 </code></pre>
+
+A continuación vamos a ir al método Update y en él vamos a especificar una condición indicandole que lleve  a cabo la rotación si es que se seleccionó el eje  *X*, es importante que invoques con ayuda del *enum* el valor correspondiente de la variable *MouseX* 
+
+<pre><code>
+ if (ejes == RotacionDeEjes.MouseX)
+        {
+            transform.Rotate(0, Input.GetAxis("Mouse X") * sensitividadHorizontal, 0);
+        }
+
+</code></pre>
+
+Es sumamente importante que respetes mayúsculas de minúsculas, esto es orientación a objetos con el lenguaje  *C#* y  las mayúsculas y minúsculas se consideran distintas.
