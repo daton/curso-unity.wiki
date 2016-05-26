@@ -45,8 +45,10 @@ Después de vamos a definir un atributo público del tipo *enum* anterior, esa v
 El código queda como sigue
 
 <pre><code>
-   //Del enum anterior vamos a seleccionar que aparezca por defecto una seleccionada en unity
-    public RotacionDeEjes rotacionEjes = RotacionDeEjes.MouseX;
+/*Del enum anterior vamos a seleccionar que aparezca
+    por defecto una seleccionada en unity
+    */
+  public RotacionDeEjes rotacionEjes = RotacionDeEjes.MouseX;
 </pre></code>
 
 
