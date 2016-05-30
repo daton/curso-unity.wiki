@@ -73,3 +73,19 @@ Es sumamente importante que respetes mayúsculas de minúsculas, esto es orienta
 ## Movimiento vertical con límites
 
 Establecer el movimiento vertical del *mouse* es más complicado, ya que debemos limitar los ángulos  superior e inferior de nuestro player, es decir no puede ver a 360 grados como si fuera insecto. 
+
+El primer paso es definir una variable publica que se llame MouseY en nuestro enum y una privada de tipo flotante en nuestra clase para que no pueda ser manipulada desde *unity*, ya que no tiene sentido, esta variable nos va a servir para delimitar el movimiento vertical en el eje *x*, a esta variable le vamos a llamar rotacionX y le daremos un valor inicial de cero. Al mismo tiempo tambien declaramos una sensitividad vertical como lo hicimos anterioremente en el movimiento en *X*. En este caso la ponemos publica para poder manipularla desde unity.
+<pre><code>
+private float rotacionX=0.0f;
+public float sensitividadY=7.0f;
+</code></pre>
+
+Posteriormente en le metodo *Update* vamos a introducir una condicion que relacione el mouse en Y. El codigo debe de quedar como sigue
+<pre><code>
+}else if (ejes == RotacionDeEjes.MouseY)
+        {
+
+        }
+</code></pre>
+
+Una vez hecho esto vamos a
