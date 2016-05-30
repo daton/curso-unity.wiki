@@ -102,3 +102,23 @@ Una vez hecho esto vamos a definir nuestro angulo vertical con la variable rotac
 </code></pre>
 
 Aqui estamos usando la función *Mathf.Clamp*, la cual sirve paa delimitar una variable, en este caso la rotacion  traves del eje *x* dentro de ciertos límites.
+
+Ya para terminar ahora vamos a poner el movimiento combinado en XY para ello ponemos el siguiente codigo despues del *else if*
+
+<pre><code>
+else {
+_rotationX -= Input.GetAxis("Mouse Y") * sensitivityVert;
+_rotationX = Mathf.Clamp(_rotationX, minimumVert, maximumVert);
+float delta = Input.GetAxis("Mouse X") * sensitivityHor;
+float rotationY = transform.localEulerAngles.y + delta;
+transform.localEulerAngles = new Vector3(_rotationX, rotationY, 0);
+}
+</code></pre>
+
+ES importante introducir el concepto de *RigidBody*, este concepto asegura que nuestro cuerpo se mueva como un todo y no sufr deformaciones cuando lo movemos hacia arriba o hacia abajo, en los juegos de alta resolución se agrega siempre en el método *Start()* para darle más realismo, el método quedas asi
+
+<pre><code>
+Rigidbody body = GetComponent<Rigidbody>();
+if (body != null)
+body.freezeRotation = true;
+</code></pre>
