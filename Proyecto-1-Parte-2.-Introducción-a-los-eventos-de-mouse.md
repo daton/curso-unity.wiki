@@ -74,10 +74,12 @@ Es sumamente importante que respetes mayúsculas de minúsculas, esto es orienta
 
 Establecer el movimiento vertical del *mouse* es más complicado, ya que debemos limitar los ángulos  superior e inferior de nuestro player, es decir no puede ver a 360 grados como si fuera insecto. 
 
-El primer paso es definir una variable publica que se llame MouseY en nuestro enum y una privada de tipo flotante en nuestra clase para que no pueda ser manipulada desde *unity*, ya que no tiene sentido, esta variable nos va a servir para delimitar el movimiento vertical en el eje *x*, a esta variable le vamos a llamar rotacionX y le daremos un valor inicial de cero. Al mismo tiempo tambien declaramos una sensitividad vertical como lo hicimos anterioremente en el movimiento en *X*. En este caso la ponemos publica para poder manipularla desde unity.
+El primer paso es definir una variable publica que se llame MouseY en nuestro enum y una privada de tipo flotante en nuestra clase para que no pueda ser manipulada desde *unity*, ya que no tiene sentido, esta variable nos va a servir para delimitar el movimiento vertical en el eje *x*, a esta variable le vamos a llamar rotacionX y le daremos un valor inicial de cero. Al mismo tiempo tambien declaramos una sensitividad vertical como lo hicimos anterioremente en el movimiento en *X*. En este caso la ponemos publica para poder manipularla desde unity. Igualmente vamos a delimitar los angulos máximos vertical y horizontal.
 <pre><code>
 private float rotacionX=0.0f;
-public float sensitividadY=7.0f;
+public float sensitividadVertical=6.0f;
+public float    maximoVertical=45.0f;
+public float minimoVertical=-45.0f;
 </code></pre>
 
 Posteriormente en le metodo *Update* vamos a introducir una condicion que relacione el mouse en Y. El codigo debe de quedar como sigue
@@ -88,4 +90,15 @@ Posteriormente en le metodo *Update* vamos a introducir una condicion que relaci
         }
 </code></pre>
 
-Una vez hecho esto vamos a
+Una vez hecho esto vamos a definir nuestro angulo vertical con la variable rotacionX, obvio que dentro de nuestro método Update en la condición del movimiento vertical. Teniendo muy especial cuidado en delimitar el angulo de movimiento, como sigue en el código siguiente:
+
+<pre><code>
+ rotacionX = Input.GetAxis("Mouse Y") * sensitividadVertical;
+            rotacionX = Mathf.Clamp(rotacionX, minimoVertical, maximoVertical);
+
+            //Declaramos la rotacion en y
+            float rotacionY = transform.localEulerAngles.y;
+            transform.localEulerAngles = new Vector3(rotacionX, rotacionY, 0);
+</code></pre>
+
+Aqui estamos usando la función *Mathf.Clamp*, la cual sirve paa delimitar una variable, en este caso la rotacion  traves del eje *x* dentro de ciertos límites.
