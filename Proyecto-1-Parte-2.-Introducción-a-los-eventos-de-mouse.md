@@ -122,3 +122,76 @@ Rigidbody body = GetComponent<Rigidbody>();
 if (body != null)
 body.freezeRotation = true;
 </code></pre>
+
+El codigo completo es este
+<pre><code>
+public class ComportamientoMovimiento : MonoBehaviour
+{
+
+    public enum RotacionDeEjes
+    {
+        //Aqui más adelante vamos a seleccionar los demás ejes separados por comas
+        MouseX = 0,
+        MouseY=1,
+        MouseXY=2
+
+
+    }
+
+    /*Del enum anterior vamos a seleccionar que aparezca
+    por defecto una seleccionada en unity
+    */
+    public RotacionDeEjes ejes = RotacionDeEjes.MouseXY;
+
+    //Agregamos la sensitividad horizontal
+    public float sensitividadHorizontal = 6.0f;
+    public float sensitividadVertical = 6.0f;
+    public float maximoVertical = 90.0f;
+    public float minimoVertical = -45.0f;
+    //Declaramos nuestra variable privada
+    private float rotacionX = 0.0f;
+
+    void Start()
+    {
+        Rigidbody body = GetComponent<Rigidbody>();
+        if (body != null)
+            body.freezeRotation = true;
+    }
+    void Update()
+    {
+        if (ejes == RotacionDeEjes.MouseX)
+        {
+            transform.Rotate(0, Input.GetAxis("Mouse X") * sensitividadHorizontal, 0);
+            
+        }else if (ejes == RotacionDeEjes.MouseY)
+        {
+            rotacionX = Input.GetAxis("Mouse Y") * sensitividadVertical;
+            rotacionX = Mathf.Clamp(rotacionX, minimoVertical, maximoVertical);
+            //Declaramos la rotacion en y
+            float rotacionY = transform.localEulerAngles.y;
+            transform.localEulerAngles = new Vector3(rotacionX, rotacionY, 0);
+
+        }
+        else
+        {
+            rotacionX -= Input.GetAxis("Mouse Y") * sensitividadVertical;
+            rotacionX = Mathf.Clamp(rotacionX, minimoVertical, maximoVertical);
+            float delta = Input.GetAxis("Mouse X") * sensitividadHorizontal;
+            float rotacionY = transform.localEulerAngles.y + delta;
+            transform.localEulerAngles = new Vector3(rotacionX, rotacionY, 0);
+        }
+
+
+    }
+
+   public void OnGUI()
+    {
+        Rect rectangulo = new Rect(20,20,200,20);
+        GUI.Label(rectangulo, "x:" + transform.localEulerAngles.x + " y:" + transform.localEulerAngles.y);
+         
+    }
+
+
+
+}
+</code></pre>
