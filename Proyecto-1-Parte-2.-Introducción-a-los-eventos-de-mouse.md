@@ -124,7 +124,7 @@ body.freezeRotation = true;
 </code></pre>
 
 El codigo completo es este
-<pre><code>
+```c#
 public class ComportamientoMovimiento : MonoBehaviour
 {
 
@@ -194,4 +194,4 @@ public class ComportamientoMovimiento : MonoBehaviour
 
 
 }
-</code></pre>
+```
