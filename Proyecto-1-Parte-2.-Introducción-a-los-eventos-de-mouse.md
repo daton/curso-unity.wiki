@@ -28,7 +28,7 @@ R_______________________________________________________________________________
 ## Desarrollo
 
 Vas a abrir la clase asociada a nuestro *player* y en ella vamos a declarar el siguiente atributo de tipo público
-<pre><code>
+```c#
  public enum RotacionDeEjes
     {
         //Aqui más adelante vamos a seleccionar los demás ejes separados por comas
@@ -36,7 +36,7 @@ Vas a abrir la clase asociada a nuestro *player* y en ella vamos a declarar el s
        
 
     }
-</code></pre>
+```
 
 Después de vamos a definir un atributo público del tipo *enum* anterior, esa variable se invoca con el nombre del enum, seguida de un punto y la variable, el objetivo de hacer esto es doble:
 * Que aparezca la variable en unity
@@ -125,52 +125,73 @@ body.freezeRotation = true;
 
 El codigo completo es este
 ```c#
-using UnityEngine;
-using System.Collections;
+public class ComportamientoMovimiento : MonoBehaviour
+{
 
-public class ComportamientoCapsula : MonoBehaviour {
-	public enum RotacionEjes{
-		MouseX=0,
-		MouseY=1,
-		MouseXY=2
-	}
-	private float rotacionX=0;
-	public RotacionEjes ejes=RotacionEjes.MouseY;
+    public enum RotacionDeEjes
+    {
+        //Aqui más adelante vamos a seleccionar los demás ejes separados por comas
+        MouseX = 0,
+        MouseY=1,
+        MouseXY=2
 
-	 void Start(){
-		
-  
+
+    }
+
+    /*Del enum anterior vamos a seleccionar que aparezca
+    por defecto una seleccionada en unity
+    */
+    public RotacionDeEjes ejes = RotacionDeEjes.MouseXY;
+
+    //Agregamos la sensitividad horizontal
+    public float sensitividadHorizontal = 6.0f;
+    public float sensitividadVertical = 6.0f;
+    public float maximoVertical = 90.0f;
+    public float minimoVertical = -45.0f;
+    //Declaramos nuestra variable privada
+    private float rotacionX = 0.0f;
+
+    void Start()
+    {
+        Rigidbody body = GetComponent<Rigidbody>();
+        if (body != null)
+            body.freezeRotation = true;
+    }
+    void Update()
+    {
+        if (ejes == RotacionDeEjes.MouseX)
+        {
+            transform.Rotate(0, Input.GetAxis("Mouse X") * sensitividadHorizontal, 0);
+            
+        }else if (ejes == RotacionDeEjes.MouseY)
+        {
+            rotacionX = Input.GetAxis("Mouse Y") * sensitividadVertical;
+            rotacionX = Mathf.Clamp(rotacionX, minimoVertical, maximoVertical);
+            //Declaramos la rotacion en y
+            float rotacionY = transform.localEulerAngles.y;
+            transform.localEulerAngles = new Vector3(rotacionX, rotacionY, 0);
+
+        }
+        else
+        {
+            rotacionX -= Input.GetAxis("Mouse Y") * sensitividadVertical;
+            rotacionX = Mathf.Clamp(rotacionX, minimoVertical, maximoVertical);
+            float delta = Input.GetAxis("Mouse X") * sensitividadHorizontal;
+            float rotacionY = transform.localEulerAngles.y + delta;
+            transform.localEulerAngles = new Vector3(rotacionX, rotacionY, 0);
+        }
+
+
+    }
+
+   public void OnGUI()
+    {
+        Rect rectangulo = new Rect(20,20,200,20);
+        GUI.Label(rectangulo, "x:" + transform.localEulerAngles.x + " y:" + transform.localEulerAngles.y);
+         
+    }
+
+
+
 }
-	 void Update(){
-
-		float deltaX = Input.GetAxis("Horizontal") * 5;
-		float deltaZ = Input.GetAxis("Vertical") * 5;
-		transform.Translate(deltaX, 0, deltaZ);
-
-
-
-		if (ejes == RotacionEjes.MouseX) {
-			transform.Rotate (0, Input.GetAxis ("Mouse X") * 5, 0);
-		} else if (ejes == RotacionEjes.MouseY) {
-
-			rotacionX = rotacionX - Input.GetAxis ("Mouse Y") * 5;
-			rotacionX = Mathf.Clamp (rotacionX, -45, 45);
-			float rotacionY = transform.localEulerAngles.y;
-			transform.localEulerAngles = new Vector3 (rotacionX, rotacionY, 0);
-
-		} else {
-
-			rotacionX = rotacionX - Input.GetAxis ("Mouse Y") * 5;
-			rotacionX = Mathf.Clamp (rotacionX, -45, 45);
-			float delta = Input.GetAxis ("Mouse X") * 5;
-			float rotacionY = transform.localEulerAngles.y+delta;
-			transform.localEulerAngles = new Vector3 (rotacionX, rotacionY, 0);
-		}
-
-	}
-
-	 void OnGUI(){
-		GUI.Label (new Rect(0, 0, 200, 40),"Hola mundo");
-
-   }
 ```
