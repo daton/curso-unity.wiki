@@ -1,0 +1,1 @@
+# Escribir código para habilitar al FPS que dispare
