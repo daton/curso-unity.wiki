@@ -73,3 +73,52 @@ public class Disparador : MonoBehaviour {
 }
 
 ```
+
+Ya para terminar vamos a agregar elementos visuales que indiquen la posición de los disparos, para ello vamos a usar el método *OnGUI()*  el cual ya habíamos utilizado anteriormente para agregar controles en pantalla.
+El código quedaría como sigue
+```c#
+using UnityEngine;
+using System.Collections;
+
+public class Disparador : MonoBehaviour {
+    private Camera camara;
+	// Use this for initialization
+	void Start () {
+        camara = GetComponent<Camera>();
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+	}
+	
+	// Update is called once per frame
+	void Update () {
+        if (Input.GetMouseButtonDown(0))
+        {
+            Vector3 punto = new Vector3(camara.pixelWidth / 2, camara.pixelHeight / 2, 0);
+            Ray rayo = camara.ScreenPointToRay(punto);
+            RaycastHit hit;
+            if(Physics.Raycast(rayo, out hit))
+            {
+                Debug.Log("Golpeo en " + hit.point);
+                StartCoroutine(IndicadorEsferico(hit.point));
+            }
+        }
+	}
+    private IEnumerator IndicadorEsferico(Vector3 pos)
+    {
+        GameObject esfera =GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        esfera.transform.position = pos;
+        yield return new WaitForSeconds(1);
+        Destroy(esfera);
+    }
+
+    void OnGUI()
+    {
+        int tama = 12;
+        float posX = camara.pixelWidth / 2 - tama / 4;
+        float posY = camara.pixelHeight / 2 - tama / 2;
+        GUI.Label(new Rect(posX, posY, tama, tama), "*");
+
+    }
+}
+```
+
