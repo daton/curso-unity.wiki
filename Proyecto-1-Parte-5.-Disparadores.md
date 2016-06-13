@@ -31,3 +31,45 @@ public class Disparador : MonoBehaviour {
 }
 
 ```
+
+El siguiente paso del código es definir en la escena dónde golpeará cada disparo, para ello procederemos como sigue
+En esta primera aproximación de nuestro disparador vamos a utilizar una esfera para indicar dónde va a quedar cada disparo dentro de nuestra escena. Para ello vamos a usar el concepto de unity llamado *Coroutine*, las cuales son tareas que se ejecutan incrementalmente con el tiempo.
+Para ello vamos a generar un *enum* de tipo *IEnumerator*, el cual es que que genera las *corutinas*
+
+El código terminado es el siguiente.
+
+```c#
+using UnityEngine;
+using System.Collections;
+
+public class Disparador : MonoBehaviour {
+    private Camera camara;
+	// Use this for initialization
+	void Start () {
+        camara = GetComponent<Camera>();
+	}
+	
+	// Update is called once per frame
+	void Update () {
+        if (Input.GetMouseButtonDown(0))
+        {
+            Vector3 punto = new Vector3(camara.pixelWidth / 2, camara.pixelHeight / 2, 0);
+            Ray rayo = camara.ScreenPointToRay(punto);
+            RaycastHit hit;
+            if(Physics.Raycast(rayo, out hit))
+            {
+                Debug.Log("Golpeo en " + hit.point);
+                StartCoroutine(IndicadorEsferico(hit.point));
+            }
+        }
+	}
+    private IEnumerator IndicadorEsferico(Vector3 pos)
+    {
+        GameObject esfera =GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        esfera.transform.position = pos;
+        yield return new WaitForSeconds(1);
+        Destroy(esfera);
+    }
+}
+
+```
