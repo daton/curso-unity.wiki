@@ -50,3 +50,5 @@ El script *BlancoReactivo* debe de quedar como sigue
         Destroy(this.gameObject);
     }
 ```
+
+Como ejercicio adicional, crea unos 4 cubitos más y colócalos en posiciones que impidan en paso de tu player, destruyelos!!!!
