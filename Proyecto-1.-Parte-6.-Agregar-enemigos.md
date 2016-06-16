@@ -25,7 +25,7 @@ A continuacion alertaremos al blanco que ha sido golpeado. Para ello solamente v
 if (blanco != null)
                 {
                     Debug.Log("BLANCO GOLPEADO!!!");
-                    blanco.ReacccionarAGolpe();
+                    blanco.ReaccionarAGolpe();
                 }else
                 {
                     StartCoroutine(IndicadorEsferico(hit.point));
