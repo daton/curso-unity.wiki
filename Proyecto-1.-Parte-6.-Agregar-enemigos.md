@@ -19,3 +19,34 @@ if(Physics.Raycast(rayo, out hit))
             }
 ```
 
+A continuacion alertaremos al blanco que ha sido golpeado. Para ello solamente vas a agregar a la condicion de si el blanco es distinto de null que reaccione al golpe, debe de quedar asi.
+
+```
+if (blanco != null)
+                {
+                    Debug.Log("BLANCO GOLPEADO!!!");
+                    blanco.ReacccionarAGolpe();
+                }else
+                {
+                    StartCoroutine(IndicadorEsferico(hit.point));
+                }
+```
+
+El metodo  ReaccionarAGolpe() debe de marcarte error, apenas lo vamos a generar como sigue en el script *BlncoReactivo*
+El script *BlancoReactivo* debe de quedar como sigue
+```
+ public void ReaccionarAGolpe()
+    {
+        StartCoroutine(Muere());
+    }
+	// Use this for initialization
+	void Start () {
+	
+	}
+    private IEnumerator Muere()
+    {
+        this.transform.Rotate(-75,0,0);
+        yield return new WaitForSeconds(1.5f);
+        Destroy(this.gameObject);
+    }
+```
