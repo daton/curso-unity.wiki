@@ -91,3 +91,6 @@ public void ReaccionarAGolpe()
 
 ## Creacion del cielo
 Dar click derecho en tu espacio de assets y crear un nuevo material, dale de nombre Cielito, , de alli en el menu de propiedades de ese nuevo material es te vas a la propeidad Shader y alli le das skybox -Six, para los las seis caras del cubo del cielo.
+Despues tienes que arrastrar las seis imagenes que comprenderan todo tu cielo y en cad auna de ellas al seleccionarla vas a cambiar la propiedad de *Repeat* a *Clamp*.
+Despues en el material que le pusiste Cielito vas a arrastrar las imagenes correspondientes a los valores de cada imagen que agregaste a tus assets.
+Ya para terminar vas a aplicar este nuevo skybox que acabas de crear que se llama Cielito, que se creo a partir de un Material a tu nueva Ventana de luz (Light Window), la cual se obtiene del menu principal -> Window ->Lighting , ya estando alli arrastra el material Cielito en donde esta la propiedad *Skybox*
