@@ -29,3 +29,61 @@ Con este código vamos a usar la misma tecnica del rayCasting, pero en esta cao,
 	}
 
 ```
+
+Un defecto de nuestro codigo hasta ahorita es que cuando le disparamos a neustro enemigo vagabundeando, este sigue moviendose, esto es por el método Translate que lo obliga a seguirse trasladando o moviendo, en el siguiente código vamos a corregir eso. Para ello vamos a usar una técnica en diseño de juego que se llama FST, que por sus siglas en inglés es *Finite State Machine*.  En donde a un objeto se le aplica distinto código basandose en su estado.
+
+
+El código complete de *AIMovimiento* queda como sigue
+```
+public class AIMovimiento : MonoBehaviour {
+    public float velocidad = 6.0f;
+    public float rangoObstaculo = 5.0f;
+
+    private bool vivo;
+	// Use this for initialization
+	void Start () {
+        vivo = true;
+	}
+	
+	// Update is called once per frame
+	void Update () {
+        if (vivo)
+        {
+            transform.Translate(0, 0, velocidad * Time.deltaTime);
+        }
+        Ray rayo = new Ray(transform.position, transform.forward);
+        RaycastHit hit;
+
+     
+        if(Physics.SphereCast(rayo,0.75f,out hit))
+        {
+            if (hit.distance < rangoObstaculo)
+            {
+                float angulo = Random.Range(-110, 110);
+                transform.Rotate(0, angulo, 0);
+            }
+        }
+	}
+
+    public void setVivo(bool vivo)
+    {
+        this.vivo = vivo;
+    }
+}
+
+```
+
+Y la modificación al código de la clase *BlancoReactivo* , en la cual solo modificamos el método *ReaccionarAGolpe*,  queda como sigue
+
+```
+public void ReaccionarAGolpe()
+    {
+
+        AIMovimiento ai = GetComponent<AIMovimiento>();
+        if (ai != null)
+        {
+            ai.setVivo(false);
+        }
+        StartCoroutine(Muere());
+    }
+```
