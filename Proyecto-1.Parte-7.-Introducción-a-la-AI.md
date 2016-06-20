@@ -87,3 +87,7 @@ public void ReaccionarAGolpe()
         StartCoroutine(Muere());
     }
 ```
+
+
+## Creacion del cielo
+Dar click derecho en tu espacio de assets y crear un nuevo material, dale de nombre Cielito, , de alli en el menu de propiedades de ese nuevo material es te vas a la propeidad Shader y alli le das skybox -Six, para los las seis caras del cubo del cielo.
