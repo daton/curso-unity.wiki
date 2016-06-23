@@ -33,3 +33,6 @@ public class ControladorDeEscena : MonoBehaviour {
 
 ```
 
+Despues vamos a arrastrar el cubito al objeto vacio que llamamos Controlador en el sector de prefab que ya debe de reconocerse y listo!!
+
+
