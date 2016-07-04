@@ -67,7 +67,7 @@ public class Bala : MonoBehaviour {
 	void Update () {
         transform.Translate(0, 0, velocidad * Time.deltaTime);
 	}
-    void onDisparoHecho(Collider otro)
+    void OnTriggerEnter(Collider otro)
     {
         PlayerCaracter player = otro.GetComponent<PlayerCaracter>();
         if (player != null)
