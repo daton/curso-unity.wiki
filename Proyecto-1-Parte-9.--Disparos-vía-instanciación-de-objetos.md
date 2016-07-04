@@ -56,3 +56,34 @@ public class Bala : MonoBehaviour {
     }
 }
 ```
+
+Una vez escrito el código anterior es importante que el objeto prefab **Bala** tenga activada su propiedad **Is Trigger** en la opción del **Sphere Collider**.
+Tambien es necesario que la **Bala** tenga la propiedad **RigidBody** para que le asignemos física como la gravedad y deteccion de colisiones, en este caso quitaremos la gravedad, para ello en las propiedades del prefab vas a agregar una componente con el boton **AddComponent** alli seleccionamos **Physics-->RigidBody** y de alli quitas la seleccion de la gravedad.
+
+El último paso es llebar el script del **PlayerCaracter** para que éste quede dañado con el disparo, vas a agregar en el el siguiente código.
+
+```
+public class PlayerCaracter : MonoBehaviour {
+    private int salud;
+	// Use this for initialization
+	void Start () {
+        salud = 5;
+	}
+    public void Danar(int dano)
+    {
+        salud -= dano;
+        Debug.Log("Salud:" + salud);
+    }
+	
+	// Update is called once per frame
+	void Update () {
+	
+	}
+}
+```
+Ya para terminar sustituye el mensaje de debu del script **Bala** por la siguiente:
+
+```
+ // Debug.Log("Jugador matadooo!!");
+            player.Danar(dano);
+```
