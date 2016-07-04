@@ -31,3 +31,28 @@ Despues abre el script **AIMovimiento** y modificalo agregandole el siguiente c�
 
 Ya que hemos hecho esto vamos a seleccionar nuestro **Cubito**, el cual es nuestro enemigo, si lo seleccionamos vamos a ver en sus propiedades que ya esta habilitado el slot de la **Bala Prefab**, la cual hemos declarado en el script anterior.
 Una vez seleccionado vas a irte a la Bala prefab en tus assets y vas a arrastra dicho prefab en el slot anterior.
+Ahora corre tu programa, trata de correr y verás que no hace nada!! la bala esta alli sentada toda amarilla pero no hace nda, eso es porque no hemos escrito ningun script para ello, a coninuacion edita el scipt de **Bala** y agrega el siguiente código.
+```
+public class Bala : MonoBehaviour {
+    public float velocidad = 10.0f;
+    public int dano = 1;
+	// Use this for initialization
+	void Start () {
+	
+	}
+	
+	// Update is called once per frame
+	void Update () {
+        transform.Translate(0, 0, velocidad * Time.deltaTime);
+	}
+    void onDisparoHecho(Collider otro)
+    {
+        PlayerCaracter player = otro.GetComponent<PlayerCaracter>();
+        if (player != null)
+        {
+            Debug.Log("Jugador matadooo!!");
+        }
+        Destroy(this.gameObject);
+    }
+}
+```
