@@ -16,6 +16,10 @@ El primer paso es crear un nuevo script darle de nombre **PlayerCaracter**, desp
 Despues abre el script **AIMovimiento** y modificalo agregandole el siguiente codigo al método Update() .
 
 ```
+ [SerializeField]
+    private GameObject balaPrefab;
+    private GameObject bala;
+
 if (vivo)
         {
             transform.Translate(0, 0, velocidad * Time.deltaTime);
