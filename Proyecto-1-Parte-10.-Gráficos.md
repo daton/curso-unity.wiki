@@ -9,3 +9,18 @@ Los materiales y los sistemas de particulas son los unicos assets creados dentro
 
 ### Creando escenarios 3D con **whiteboxing**.
 El **whiteboxing** es una técnica para construir los niveles o escenarios en un juego, en nuestro proyecto ya hemos usado esta técnica al construir las paredes a traves de cajas (boxes) de diferentes dimensiones. El whiteboxing es generar el juego con formas muy primitivas, que se iran puliendo con el tiempo poco a poco.
+
+### Sistemas de particulas
+
+Ajustar para una flama los siguientes valores
+* Start lifetime 3
+* Start speed 1
+* Start size 1
+* Start color naranja rojizo
+* Shape Cono y todos 0.2
+* Size over lifetime  habilitamos y en medio 1 con doble click sobr la curva agregamos puntos
+* Rendered Billboard
+
+
+Por ultimo cuado crees el material a ser asignado en el particle system debes de agreagr en el Material de ese          fuego la opcion de **Shader** ->**aditive** ->**Soft**
+
