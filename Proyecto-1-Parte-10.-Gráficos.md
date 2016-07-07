@@ -24,3 +24,29 @@ Ajustar para una flama los siguientes valores
 
 Por ultimo cuado crees el material a ser asignado en el particle system debes de agreagr en el Material de ese          fuego la opcion de **Shader** ->**aditive** ->**Soft**
 
+### GameObject con el sistema de particulas
+
+Crea un nuevo objeto 3d de tipo esferea y dale el nomber **Esfera**. Luego crea un nuevo script, dale de nomrbe **AtrasAdelante** y añadelo a tu esfera.
+Agrega el siguiente script.
+```
+  public float velocidad = 3.0f;
+    public float maxZ = 16.0f;
+    public float minZ = -16.0f;
+    private int direccion = 1;
+    void Update()
+    {
+        transform.Translate(0, 0, direccion * velocidad * Time.deltaTime);
+        bool bounced = false;
+        if (transform.position.z > maxZ || transform.position.z < minZ)
+        {
+            direccion = -direccion;
+            bounced = true;
+        }
+        if (bounced)
+        {
+            transform.Translate(0, 0, direccion * velocidad * Time.deltaTime);
+        }
+    }
+```
+
+Luego para hacer hijo de la **Esfera** al sistema de particulas, simplemente arrastralo y sueltalo en el objeto **Esfera** listo!!.
