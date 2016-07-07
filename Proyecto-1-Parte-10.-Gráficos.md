@@ -50,3 +50,4 @@ Agrega el siguiente script.
 ```
 
 Luego para hacer hijo de la **Esfera** al sistema de particulas, simplemente arrastralo y sueltalo en el objeto **Esfera** listo!!.
+Nota: Resetea las coordenadas de origne de tu sistema de particulas a 0,0,0 para que esta sea la posicion ahora relativa a su padre, que es la **Esfera**.
