@@ -8,4 +8,4 @@ La unidad basica de assets en diseño visual son las **imagenes**,  **materiales
 Los materiales y los sistemas de particulas son los unicos assets creados dentro de unity, todos los demas se deben de crear de manera externa en otros programas y ya después importarlos a unity
 
 ### Creando escenarios 3D con **whiteboxing**.
-El **whiteboxing** es una técnica para construir los niveles o escenarios en un juego, en nuestro proyecto ya hemos usado esta técnica al construir las paredes a traves de cajas (boxes) de diferentes dimensiones
+El **whiteboxing** es una técnica para construir los niveles o escenarios en un juego, en nuestro proyecto ya hemos usado esta técnica al construir las paredes a traves de cajas (boxes) de diferentes dimensiones. El whiteboxing es generar el juego con formas muy primitivas, que se iran puliendo con el tiempo poco a poco.
