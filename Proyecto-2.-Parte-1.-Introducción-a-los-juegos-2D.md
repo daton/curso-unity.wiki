@@ -91,3 +91,6 @@ public class ControladorEscena : MonoBehaviour {
 }
 
 ```
+
+Asegurate que en el slot de carta abajo perteneciente a la luna este la **carta atras** la arrastras alli.
+Asegurate que en eñ slot de  carta original del GameObject esté el objeto **luna**
