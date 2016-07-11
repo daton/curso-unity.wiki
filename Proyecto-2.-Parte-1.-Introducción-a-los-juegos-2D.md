@@ -2,7 +2,7 @@
 
 Al crear la mesa en la posicion vas a usar la posición **(0,0,5)** a mayor **z** estarás más al fondo.
 La carta primer que será la de la luna la pondrás a **(-3,1,0)**
-y la carta de atrás la pondrás a **(0,0,-0.1)**. Vas a volver a la carta de atras un hijo de la luna, a  la carta hijo de la luna le vas a enlazar un nuevo script llamado **CartaMemorama**. A la carta **luna** tambien le vas a agregar en el  con el boton **add component** un  **Box collider** lo vas a seleccionar de la **Physics 2D**
+y la carta de atrás la pondrás a **(0,0,-0.1)**. Vas a volver a la carta de atras un hijo de la luna, a  la carta hijo de la luna le vas a enlazar un nuevo script llamado **CartaMemorama**. A la carta **luna** tambien le vas a agregar en el  con el boton **add component** un  **Box collider** lo vas a seleccionar de la **Physics 2D**. Tambien a la carta **luna de debes de agregar en su slot de **Carta abajo** la **carta abajo** y en el slot de **Controller** el **GameObject** tal como esta en la ventana **Hierarchy**
 
 Después vas a generar un **GameObject* vacío y le vas a enlazar un nuevo  script llamalo **ControladorEscena**.
 
