@@ -62,6 +62,10 @@ public class ControladorEscena : MonoBehaviour {
 	// Use this for initialization
 	void Start () {
         Vector3 iniciarPos = cartaOriginal.transform.position;
+        //los siguientes dos nuevos renglones
+        int[] numeros = { 0,0,1,1,2,2,3,3};
+        numeros = AcomodarArreglo(numeros);
+
         for(int i = 0; i < columnas; i++)
         {
             for(int j = 0; j < filas; j++)
@@ -74,7 +78,10 @@ public class ControladorEscena : MonoBehaviour {
                 {
                     carta = Instantiate(cartaOriginal) as CartaMemorama;
                 }
-             int id = Random.Range(0, imagenes.Length);
+                //Los siguientes dos nuevos renglones antes de SetTarjeta
+                int indice = j * columnas + i;
+                int id = numeros[indice];
+
              cartaOriginal.SetTarjeta(id, imagenes[id]);
                 float posX = (offsetX * i) + iniciarPos.x;
                 float posY = -(offsetY * j) + iniciarPos.y;
@@ -88,6 +95,19 @@ public class ControladorEscena : MonoBehaviour {
 	void Update () {
 	
 	}
+    //Nuevo metodo
+    private int[] AcomodarArreglo(int[] numeros)
+    {
+        int[] nuevoArreglo=numeros.Clone() as int[];
+        for(int i = 0; i < nuevoArreglo.Length; i++)
+        {
+            int tmp = nuevoArreglo[i];
+            int r= Random.Range(i, nuevoArreglo.Length);
+            nuevoArreglo[i] = nuevoArreglo[r];
+            nuevoArreglo[r] = tmp;
+        }
+        return nuevoArreglo;
+    }
 }
 
 ```
