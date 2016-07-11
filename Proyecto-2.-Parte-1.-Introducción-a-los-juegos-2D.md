@@ -93,4 +93,8 @@ public class ControladorEscena : MonoBehaviour {
 ```
 
 Asegurate que en el slot de carta abajo perteneciente a la luna este la **carta atras** la arrastras alli.
-Asegurate que en eñ slot de  carta original del GameObject esté el objeto **luna**
+Asegurate que en eñ slot de  carta original del GameObject esté el objeto **luna**, a también asegurate de que en la variable **numero de cartas** este 4 , y alli arrastras de los **assets** las cuatro cartas que tienes.
+
+## Acomodar en pares
+
+Ahora acomodaremos en pares las cartas para que no se clonen a lo loco
