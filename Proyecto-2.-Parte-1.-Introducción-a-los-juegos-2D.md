@@ -126,4 +126,4 @@ Ir Create un **GameObject** y luego **Create Empty** y ponerle de nombre **Objec
 Ahora vas a agregar el siguiente código:
 
 ## Agregar el boton re reiniciar
-Coloca en la escena el boton en la posicion **(4.5,3.25,-10)**
+Coloca en la escena el boton en la posicion **(4.5,3.25,-10)**  agregar una componente de **Physics 2D** que sea **Box Collider**
