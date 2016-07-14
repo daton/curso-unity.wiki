@@ -15,7 +15,7 @@ public class CartaMemorama : MonoBehaviour {
     private ControladorEscena controller;
 
    
-    private int id;
+    public int id;
     public int Myid
     {
         get { return id; }
@@ -33,16 +33,25 @@ public class CartaMemorama : MonoBehaviour {
 	public void OnMouseDown()
     {
         Debug.Log("mousito oprimido");
-        if (cartaAbajo.activeSelf)
+        if (cartaAbajo.activeSelf && controller.puedeRevelar)
         {
             cartaAbajo.SetActive(false);
+            controller.CartaRevelada(this);
         }
     }
+
+    //nuevo metodo
+    public void Desrevelar()
+    {
+        cartaAbajo.SetActive(true);
+    }
+
 	// Update is called once per frame
 	void Update () {
 	
 	}
 }
+
 ```
 
 El codigo completo de la clase **ControladorEscena** Es
@@ -57,6 +66,52 @@ public class ControladorEscena : MonoBehaviour {
     public const int columnas = 4;
     public float offsetX = 2.0f;
     public float offsetY = 2.5f;
+
+    //clases nuevas
+    private CartaMemorama primeraRevelada;
+    private CartaMemorama segundaRevelada;
+
+    //Texto puntaje
+    [SerializeField]
+    private TextMesh etiquetaPuntaje;
+    
+    //Nuevas pvariables
+    private int score = 0;
+
+    public bool puedeRevelar
+    {
+        get { return this.segundaRevelada == null; }
+    }
+
+    public void CartaRevelada(CartaMemorama carta)
+    {
+        if (primeraRevelada == null)
+        {
+            primeraRevelada = carta;
+        }else
+        {
+            segundaRevelada = carta;
+            StartCoroutine(ChecarCoincidencia());
+        }
+    }
+
+    private IEnumerator ChecarCoincidencia()
+    {
+        if (primeraRevelada.id == segundaRevelada.id)
+        {
+            score++;
+            Debug.Log("Score:" + score);
+            etiquetaPuntaje.text = "Puntaje: " + score;
+        }else
+        {
+            yield return new WaitForSeconds(.5f);
+            primeraRevelada.Desrevelar();
+            segundaRevelada.Desrevelar();
+        }
+        primeraRevelada = null;
+        segundaRevelada = null;
+    }
+
 
   
 	// Use this for initialization
@@ -108,7 +163,13 @@ public class ControladorEscena : MonoBehaviour {
         }
         return nuevoArreglo;
     }
+
+    public void Restart()
+    {
+        Application.LoadLevel("escena1");
+    }
 }
+
 
 ```
 
@@ -126,4 +187,58 @@ Ir Create un **GameObject** y luego **Create Empty** y ponerle de nombre **Objec
 Ahora vas a agregar el siguiente código:
 
 ## Agregar el boton re reiniciar
-Coloca en la escena el boton en la posicion **(4.5,3.25,-10)**  agregar una componente de **Physics 2D** que sea **Box Collider**
+Coloca en la escena el boton en la posicion **(4.5,3.25,-10)**  agregar una componente de **Physics 2D** que sea **Box Collider**. Despues de ello enlazar este boton a un Script que le llamaras **UIBoton**
+
+Deberas agregar el siguiente codigo del boton
+```
+public class UIBoton : MonoBehaviour {
+    [SerializeField]
+    private GameObject objetoDestino;
+    [SerializeField]
+    private string mensajeDestino;
+    public Color colorcito = Color.cyan;
+	// Use this for initialization
+    public void OnMouseOver()
+    {
+        SpriteRenderer sprite = GetComponent<SpriteRenderer>();
+        if (sprite != null)
+        {
+            sprite.color = colorcito;
+        }
+    }
+    public void OnMouseExit()
+    {
+        SpriteRenderer sprite = GetComponent<SpriteRenderer>();
+        if (sprite != null)
+        {
+            sprite.color = Color.white;
+        }
+    }
+    public void OnMouseDown()
+    {
+        transform.localScale = new Vector3(1.1f, 1.1f, 1.1f);
+    }
+    public void OnMouseUp()
+    {
+        if (objetoDestino)
+        {
+            transform.localScale = Vector3.one;
+            if (objetoDestino != null)
+            {
+                objetoDestino.SendMessage(mensajeDestino);
+            }
+        }
+    }
+	void Start () {
+	
+	}
+	
+	// Update is called once per frame
+	void Update () {
+	
+	}
+}
+
+```
+Al final  en los campos de serialización no olvides agregar en el slot de el objeto destino el **GameObject** que creamos vacio y que corresponde al **ControladorEscena**, y en el slot de **Mensaje destino** deberas poner el nombre **Restart**
+Listo!!!!.
