@@ -118,3 +118,8 @@ Asegurate que en eñ slot de  carta original del GameObject esté el objeto **lu
 ## Acomodar en pares
 
 Ahora acomodaremos en pares las cartas para que no se clonen a lo loco
+
+
+##Agregar texto al juego para el puntaje
+Ahora vamos a agregar texto al juego para saber cuantas cartas han tenido su apreja correcta
+Ir Create un **GameObject** y luego **Create Empty** y ponerle de nombre **ObjectoTexto**, Depues en **Add Component** agregamos **Mesh** y de alli **MeshText**
