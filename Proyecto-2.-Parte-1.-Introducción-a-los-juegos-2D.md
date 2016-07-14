@@ -122,4 +122,5 @@ Ahora acomodaremos en pares las cartas para que no se clonen a lo loco
 
 ##Agregar texto al juego para el puntaje
 Ahora vamos a agregar texto al juego para saber cuantas cartas han tenido su apreja correcta
-Ir Create un **GameObject** y luego **Create Empty** y ponerle de nombre **ObjectoTexto**, Depues en **Add Component** agregamos **Mesh** y de alli **MeshText**
+Ir Create un **GameObject** y luego **Create Empty** y ponerle de nombre **ObjectoTexto**, Depues en **Add Component** agregamos **Mesh** y de alli **Text Mesh** ponermlo en **(-4.75,3.65,-10)**. En la parte correspondiente a texto ponle el texto **Puntaje** con tamaño 80, que es muy grande y tipo de letra **Arial**
+Ahora vas a agregar el siguiente código:
